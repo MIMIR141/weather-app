@@ -1,0 +1,208 @@
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --accent: #90a8f0;
+  --accent-strong: #6f86e0;
+  --text: #1f1f2c;
+  --muted: #5f6473;
+  --error: #d9534f;
+  --shadow: 0 12px 40px rgba(38, 51, 89, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(180deg, #eef2ff 0%, #f7f9ff 80%);
+  color: var(--text);
+}
+
+.top {
+  max-width: 1100px;
+  margin: 32px auto 16px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.layout {
+  max-width: 1100px;
+  margin: 0 auto 48px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+input {
+  border: 1px solid #d6dbf0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 15px;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(144, 168, 240, 0.35);
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.error {
+  min-height: 18px;
+  color: var(--error);
+  margin: 0;
+  font-weight: 600;
+}
+
+.primary,
+.ghost-button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(111, 134, 224, 0.25);
+}
+
+.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px rgba(111, 134, 224, 0.28);
+}
+
+.ghost-button {
+  background: transparent;
+  border: 1px solid #d6dbf0;
+  color: var(--text);
+  padding: 10px 14px;
+}
+
+.ghost-button:hover {
+  border-color: var(--accent);
+}
+
+.widgets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+.weather-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.weather-main {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.weather-icon {
+  font-size: 48px;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  background: #f0f3ff;
+  border-radius: 14px;
+}
+
+.temp {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.conditions {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.details {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.meta {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.map {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #e4e7f4;
+  min-height: 200px;
+}
+
+.remove {
+  align-self: flex-end;
+  color: #d9534f;
+  border-color: #f1c2c0;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+

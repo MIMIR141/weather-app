@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Погода по координатам</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Погода</h1>
+      <p class="subtitle">Введите координаты, чтобы добавить виджет</p>
+    </div>
+    <button id="refresh-all" class="ghost-button" type="button">Обновить все</button>
+  </header>
+
+  <main class="layout">
+    <section class="card form-card">
+      <form id="location-form" novalidate>
+        <label class="field">
+          <span>Широта</span>
+          <input name="lat" type="number" step="0.0001" required placeholder="Например, 55.7558">
+        </label>
+        <label class="field">
+          <span>Долгота</span>
+          <input name="lon" type="number" step="0.0001" required placeholder="Например, 37.6176">
+        </label>
+        <p class="hint">Диапазон: широта -90..90, долгота -180..180</p>
+        <p id="form-error" class="error" aria-live="polite"></p>
+        <button class="primary" type="submit">Показать погоду</button>
+      </form>
+    </section>
+
+    <section class="widgets" id="widgets" aria-live="polite">
+      <p class="empty">Пока нет виджетов. Добавьте первый!</p>
+    </section>
+  </main>
+
+  <template id="weather-card-template">
+    <article class="card weather-card">
+      <div class="weather-main">
+        <div class="weather-icon" data-icon>☀️</div>
+        <div>
+          <p class="temp" data-temp>--°C</p>
+          <p class="conditions" data-condition>—</p>
+          <p class="details" data-extra>—</p>
+        </div>
+      </div>
+      <div class="meta">
+        <p data-coords>—</p>
+        <p data-time>—</p>
+        <p data-wind>—</p>
+      </div>
+      <iframe data-map class="map" title="Карта местоположения" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <button class="ghost-button remove" type="button" data-remove>Удалить</button>
+    </article>
+  </template>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
